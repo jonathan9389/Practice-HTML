@@ -1,0 +1,40 @@
+
+#heading-section {
+    border: 5px solid rgb(10, 4, 3);
+    background-color: rgb(149, 148, 212);
+    padding: 8px;
+}
+
+.content {
+    color: rgb(91, 5, 32);
+    font-size: 18px;
+}
+
+.secondary.content {
+    color: rgb(140, 39, 22);
+}
+
+#heading-section, .main { 
+    color: rgb(160, 40, 158);
+    font-weight: 600;
+}
+
+h1, h2 {
+    color: rgb(9, 14, 119);
+}
+
+.list-items li {
+    color: rgb(9, 105, 16);
+    font-weight: 800;
+}
+
+li{
+    color: rgba(195, 202, 68, 0.857) !important;
+}
+
+li:hover {
+    background-color: yellow;
+    max-width: fit-content;
+}
+
+

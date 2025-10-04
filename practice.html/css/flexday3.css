@@ -1,0 +1,36 @@
+.main-container {
+    display: flex;
+    border: 4px solid rgba(255, 64, 0, 0.692);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 16px;
+    height: 400px;
+    flex-wrap: wrap;
+}
+
+.box{
+    border: 3px solid rgba(6, 128, 0, 0.635);
+    border-radius: 8px;
+    padding: 10px;
+    flex-basis: 500px;
+}
+
+/* Case 1 – flex-basis: 500px
+Start size = 500px each (basis).
+
+Total needed = 1500px, but container is smaller → shrink happens because flex-shrink: 1 by default.
+
+Shrink proportionally until they fit.
+
+If you set flex-shrink: 0, no shrinking → overflow horizontally.
+
+Case 2 – flex-basis: 50px
+Start size = 50px each (basis).
+
+Total needed = 150px, container is bigger → check flex-grow.
+
+flex-grow: 0 by default → no one gets extra space, so they stay at their starting size.
+
+Content inside each item has a minimum intrinsic width (~73.33px in your case) → browser bumps each box up to at least that width to avoid content smashing together.
+
+If you set flex-grow: 1, leftover space is distributed proportionally → boxes widen, text wraps less, vertical overflow disappears. */

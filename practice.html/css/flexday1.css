@@ -1,0 +1,17 @@
+.main-container {
+    display: flex;
+    border: 3px solid;
+    flex-direction: column;
+    padding: 8px;
+    justify-content: space-evenly;
+    align-items: center;
+    background: rgba(255, 127, 80, 0.752);
+    height: 100vh;
+}
+
+.box {
+    border: 3px solid;
+    background-color: rgba(0, 255, 17, 0.502);
+    padding: 12px;
+    text-align: center;
+}

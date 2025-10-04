@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kebab vs Cocktail Wieners - Group + Individual</title>
+<style>
+  body {
+    font-family: sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+  }
+
+  .controls {
+    margin-bottom: 20px;
+  }
+
+  .container-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start; /* group movement */
+    align-items: stretch;        /* default cross-axis alignment */
+    gap: 10px;
+    background: plum;
+    border: 4px solid indigo;
+    height: 300px;
+    width: 500px;
+    margin: auto;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .item {
+    width: 60px;
+    background: skyblue;
+    border: 4px solid darkslategray;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+
+  /* Axis arrows */
+  .axis {
+    position: absolute;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    display: flex;
+    align-items: center;
+    z-index: 0;
+  }
+
+  .axis-line {
+    background: red;
+    height: 2px;
+    width: 100%;
+    position: relative;
+  }
+
+  .axis-line.vertical {
+    width: 2px;
+    height: 100%;
+    background: blue;
+  }
+
+  .axis-label {
+    margin-left: 5px;
+    margin-top: 5px;
+    background: white;
+    padding: 2px 4px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+  }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <label>
+    Flex Direction:
+    <select id="direction">
+      <option value="row">row (horizontal kebab)</option>
+      <option value="column">column (vertical kebab)</option>
+    </select>
+  </label>
+
+  <label>
+    Justify Content (group movement):
+    <select id="justify">
+      <option>flex-start</option>
+      <option>center</option>
+      <option>flex-end</option>
+      <option>space-between</option>
+      <option>space-around</option>
+      <option>space-evenly</option>
+    </select>
+  </label>
+
+  <label>
+    Align Items (default cross-axis for all):
+    <select id="align-items">
+      <option>stretch</option>
+      <option>flex-start</option>
+      <option>center</option>
+      <option>flex-end</option>
+      <option>baseline</option>
+    </select>
+  </label>
+
+  <label>
+    Item 1 align-self:
+    <select class="align-self" data-index="0">
+      <option value="">(inherit)</option>
+      <option>flex-start</option>
+      <option>center</option>
+      <option>flex-end</option>
+      <option>stretch</option>
+    </select>
+  </label>
+
+  <label>
+    Item 2 align-self:
+    <select class="align-self" data-index="1">
+      <option value="">(inherit)</option>
+      <option>flex-start</option>
+      <option>center</option>
+      <option>flex-end</option>
+      <option>stretch</option>
+    </select>
+  </label>
+
+  <label>
+    Item 3 align-self:
+    <select class="align-self" data-index="2">
+      <option value="">(inherit)</option>
+      <option>flex-start</option>
+      <option>center</option>
+      <option>flex-end</option>
+      <option>stretch</option>
+    </select>
+  </label>
+</div>
+
+<div class="container-wrapper">
+  <!-- Main axis arrow -->
+  <div class="axis" id="main-axis" style="top: -25px; left: 0; right: 0;">
+    <div class="axis-line" id="main-axis-line"></div>
+    <div class="axis-label" id="main-axis-label">Main Axis</div>
+  </div>
+
+  <!-- Cross axis arrow -->
+  <div class="axis" id="cross-axis" style="top: 0; left: -60px; bottom: 0;">
+    <div class="axis-line vertical" id="cross-axis-line"></div>
+    <div class="axis-label" id="cross-axis-label">Cross Axis</div>
+  </div>
+
+  <div class="container" id="container">
+    <div class="item">A</div>
+    <div class="item">B</div>
+    <div class="item">C</div>
+  </div>
+</div>
+
+<script>
+  const container = document.getElementById('container');
+  const mainAxis = document.getElementById('main-axis');
+  const crossAxis = document.getElementById('cross-axis');
+  const mainAxisLine = document.getElementById('main-axis-line');
+  const crossAxisLine = document.getElementById('cross-axis-line');
+  const mainAxisLabel = document.getElementById('main-axis-label');
+  const crossAxisLabel = document.getElementById('cross-axis-label');
+
+  document.getElementById('direction').addEventListener('change', e => {
+    const dir = e.target.value;
+    container.style.flexDirection = dir;
+
+    if (dir === 'row') {
+      mainAxis.style.top = '-25px';
+      mainAxis.style.left = '0';
+      mainAxis.style.right = '0';
+      mainAxisLine.classList.remove('vertical');
+      mainAxisLabel.textContent = 'Main Axis (Horizontal)';
+
+      crossAxis.style.left = '-60px';
+      crossAxis.style.top = '0';
+      crossAxis.style.bottom = '0';
+      crossAxisLine.classList.add('vertical');
+      crossAxisLabel.textContent = 'Cross Axis (Vertical)';
+    } else {
+      mainAxis.style.top = '0';
+      mainAxis.style.left = '-60px';
+      mainAxis.style.right = 'auto';
+      mainAxisLine.classList.add('vertical');
+      mainAxisLabel.textContent = 'Main Axis (Vertical)';
+
+      crossAxis.style.left = '0';
+      crossAxis.style.top = '-25px';
+      crossAxis.style.bottom = 'auto';
+      crossAxisLine.classList.remove('vertical');
+      crossAxisLabel.textContent = 'Cross Axis (Horizontal)';
+    }
+  });
+
+  document.getElementById('justify').addEventListener('change', e => {
+    container.style.justifyContent = e.target.value;
+  });
+
+  document.getElementById('align-items').addEventListener('change', e => {
+    container.style.alignItems = e.target.value;
+  });
+
+  document.querySelectorAll('.align-self').forEach(select => {
+    select.addEventListener('change', e => {
+      const index = e.target.dataset.index;
+      const value = e.target.value;
+      container.children[index].style.alignSelf = value || '';
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>List Style Playground</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-top: 40px;
+      color: #333;
+    }
+
+    ul, ol {
+      margin-bottom: 20px;
+      padding-left: 40px;
+    }
+
+    /* 1. list-style-type examples */
+    .disc { list-style-type: disc; }
+    .circle { list-style-type: circle; }
+    .square { list-style-type: square; }
+    .decimal { list-style-type: decimal; }
+    .roman { list-style-type: upper-roman; }
+    .alpha { list-style-type: upper-alpha; }
+    .none { list-style-type: none; }
+
+    /* 2. list-style-position */
+    .outside { list-style-position: outside; }
+    .inside { list-style-position: inside; background: #f9f9f9; padding: 10px; }
+
+    /* 3. list-style-image (replace with your own image path if needed) */
+    .image { list-style-image: url("https://upload.wikimedia.org/wikipedia/commons/1/17/Smiley.svg"); }
+
+    /* 4. shorthand */
+    .shorthand { list-style: square inside; background: #f0f0f0; padding: 10px; }
+  </style>
+</head>
+<body>
+
+  <h1>CSS List-Style Playground</h1>
+
+  <h2>1. List Style Type</h2>
+  <ul class="disc"><li>Disc</li><li>Another item</li></ul>
+  <ul class="circle"><li>Circle</li><li>Another item</li></ul>
+  <ul class="square"><li>Square</li><li>Another item</li></ul>
+  <ol class="decimal"><li>Decimal</li><li>Another item</li></ol>
+  <ol class="roman"><li>Upper Roman</li><li>Another item</li></ol>
+  <ol class="alpha"><li>Upper Alpha</li><li>Another item</li></ol>
+  <ul class="none"><li>No bullets</li><li>Another item</li></ul>
+
+  <h2>2. List Style Position</h2>
+  <ul class="outside">
+    <li>This bullet is outside. Notice how wrapped text aligns under the first word.</li>
+    <li>Another item with more text so it wraps around to see the effect.</li>
+  </ul>
+  <ul class="inside">
+    <li>This bullet is inside. Notice how wrapped text aligns under the bullet.</li>
+    <li>Another item with more text so it wraps around to see the effect.</li>
+  </ul>
+
+  <h2>3. List Style Image</h2>
+  <ul class="image">
+    <li>Custom image as bullet</li>
+    <li>Another item</li>
+  </ul>
+
+  <h2>4. Shorthand (list-style)</h2>
+  <ul class="shorthand">
+    <li>Square + inside</li>
+    <li>Another item</li>
+  </ul>
+
+</body>
+</html>

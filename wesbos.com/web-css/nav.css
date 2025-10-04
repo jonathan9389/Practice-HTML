@@ -1,0 +1,37 @@
+.nav-bar ul {
+    display: flex;
+    list-style: none;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 10px;
+    border: 4px solid rgba(233, 87, 61, 0.813);
+    background-color: rgba(42, 194, 75, 0.441);
+    height: 50vh;
+    align-content: center;
+}
+
+.nav-bar li {
+    flex: 3 1 0;
+    height: 40px;
+}
+
+.nav-bar .social {
+    flex: 1 5 0;
+    margin-left: 10px;
+}
+
+a img {
+    height: 40px;
+}
+
+@media all and (max-width: 700px) {
+
+.nav-bar ul {
+    flex-wrap: wrap;
+}
+
+.nav-bar li {
+    flex: 1 1 50%;
+}
+
+}

@@ -1,0 +1,76 @@
+/* 1. Page container: column layout to push footer down */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* full viewport height */
+}
+
+/* 2. Header */
+.main.header {
+  border: 4px solid;
+  display: flex;
+  align-items: center; /* vertical center */
+  padding-left: 16px;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+/* 3. Middle section: row layout for sidebars + content */
+.middle-content {
+  display: flex;
+  flex: 1; /* take all space between header & footer */
+}
+
+/* 4. Left sidebar */
+.left-sidebar {
+  flex: 0 0 300px; /* fixed width, no shrink */
+  background: #333;
+  color: white;
+  padding: 16px;
+}
+
+.list-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list-items li {
+  font-size: 24px;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+/* 5. Main content area */
+.main-content {
+  flex: 1; /* fill remaining space */
+  padding: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  border: 3px solid;
+}
+
+/* Example card style inside main-content */
+.main-content p {
+  flex: 0 1 200px; /* fixed starting width, can shrink */
+  background: rgba(0, 128, 126, 0.2);
+  padding: 16px;
+}
+
+/* 6. Right sidebar */
+.right-sidebar {
+  flex: 0 0 150px; /* fixed width */
+  background: #eee;
+  padding: 16px;
+}
+
+/* 7. Footer */
+.bottom-section {
+  border: 4px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  margin-top: auto; /* pushes footer to bottom */
+}

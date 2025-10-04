@@ -1,0 +1,57 @@
+body {
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    margin: 24px;
+    border: 8px solid rgba(42, 2, 2, 0.717);
+    border-radius: 16px;
+    background-color: rgba(0, 255, 255, 0.294);
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.feature-grid {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.footer-section {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+}
+
+.header, .feature-grid, .footer-section {
+    margin-top: 32px;
+    padding: 22px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 16px;
+}
+
+.feature-card {
+    border: 3px solid rgba(255, 0, 0, 0.582);
+    height: 150px;
+    flex: 1 0 200px;
+}
+
+.logo, .nav-links, .search {
+    flex: 1 0 25%;
+}
+
+@media (max-width: 600px) {
+  .footer-section {
+    flex-direction: column; /* switch from row to column */
+    gap: 16px;
+  }
+}

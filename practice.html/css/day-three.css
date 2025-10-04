@@ -1,0 +1,43 @@
+/* Base styles for all containers */
+.flex-container {
+  display: flex;
+  border: 4px solid rgba(0, 106, 255, 0.88);
+  padding: 8px;
+  background-color: bisque;
+  width: 500px;
+  height: 200px;
+  margin-bottom: 20px;
+  
+}
+
+.flex-item {
+  color: rgba(153, 0, 255, 0.97);
+  border: 3px solid tomato;
+  font-size: 48px;
+  background: rgba(0, 128, 126, 0.39);
+  text-align: center;
+}
+
+/* Part A variations */
+.part-a {
+  flex-direction: row;      /* change to column, row-reverse, column-reverse */
+  flex-wrap: nowrap;        /* change to wrap */
+  justify-content: flex-start; /* try center, flex-end, space-between */
+  align-items: stretch;     /* try center, flex-start, flex-end */
+}
+
+.part-a .flex-item {
+  flex: 0 0 100px; /* fixed size for clarity */
+}
+
+/* Part B variations */
+.part-b {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+.part-b .flex-item {
+  flex: 1 1 auto; /* change to 1 0 auto, 0 1 200px, 0 0 200px */
+}

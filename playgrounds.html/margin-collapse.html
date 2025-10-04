@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Flexbox + Intrinsic Sizing Playground</title>
+<style>
+  :root{
+    --bg:#f6f7fb;--ink:#111;--muted:#555;
+    --card:#fff;--dash:#d0d7e6;--soft:#eaf3ff;--soft-border:#c7d6f0;
+    --flex-bg:#fbfdff;--warn:#ffe7e7;--warn-border:#ffb3b3;
+    --accent:#2b477a;--peach:#fff7eb;--peach-border:#ffd9b3;
+  }
+  *{box-sizing: border-box}
+  body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial;line-height:1.4;margin:24px;background:var(--bg);color:var(--ink)}
+  h1{font-size:20px;margin:0 0 6px}
+  h2{font-size:16px;margin:20px 0 8px}
+  .note{font-size:13px;color:var(--muted);margin-bottom:16px}
+  .frame{display:grid;gap:18px;max-width:980px;margin:0 auto}
+
+  /* Controls */
+  .panel{background:var(--card);border:2px dashed var(--dash);padding:12px;border-radius:10px}
+  .controls{display:grid;gap:10px;grid-template-columns: repeat(auto-fit,minmax(180px,1fr))}
+  label{font-size:13px;color:var(--accent);font-weight:600;display:flex;flex-direction:column;gap:6px}
+  select,input[type="range"]{padding:6px;border-radius:6px;border:1px solid #cfd6e6;background:#fff}
+  .row{display:flex;gap:10px;align-items:center}
+  .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px;color:#333}
+
+  /* Flex stage */
+  .stage-wrap{background:var(--card);border:2px dashed var(--dash);padding:12px;border-radius:10px}
+  .stage{border:2px solid #e0e7f0;background:var(--flex-bg);border-radius:8px;overflow:auto}
+  .container{display:flex;gap:10px;padding:10px;min-height:180px}
+  .item{min-width:120px;min-height:80px;padding:12px;border-radius:8px;background:var(--peach);border:2px solid var(--peach-border);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  .item strong{font-size:13px}
+  .bad{background:var(--warn);border-color:var(--warn-border)}
+  .hint{font-size:12px;color:#444;margin-top:8px}
+
+  /* Basis modes (applied via JS by toggling classes on .container) */
+  .basis-auto .item{flex:1 1 1}
+  .basis-zero .item{flex:1 1 0}
+
+  /* Middle card shrink toggle */
+  .no-shrink .item:nth-child(2){flex-shrink:0}
+
+  /* Constrained width frame */
+  .width-readout{font-size:12px;color:#333}
+
+  /* Intrinsic sizing demo */
+  .intrinsic-wrap{display:grid;gap:12px}
+  .constrained{width:320px;border:2px dashed var(--dash);padding:12px;background:#fff;border-radius:8px}
+  .label{font-size:13px;color:var(--accent);font-weight:700;margin-bottom:8px}
+  .ibox{border-radius:6px;padding:8px 10px;border:2px solid var(--soft-border);background:var(--soft);margin-bottom:10px;display:inline-block;max-width:100%}
+  .small{font-size:13px}
+  .bigword{font-weight:700;color:#7a2b2b;word-break:normal}
+  .minc{width:min-content}
+  .auto{width:auto}
+  .maxc{width:max-content}
+
+  /* Legend */
+  .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:12px}
+  .key{display:flex;align-items:center;gap:8px}
+  .sw{width:18px;height:14px;border-radius:3px;background:var(--soft);border:2px solid var(--soft-border)}
+  .sw2{width:18px;height:14px;border-radius:3px;background:var(--peach);border:2px solid var(--peach-border)}
+</style>
+</head>
+<body>
+  <div class="frame">
+    <h1>Flexbox + intrinsic sizing playground</h1>
+    <p class="note">Play with direction, wrapping, basis, and shrinking. Resize the container to provoke wrapping or overflow. Then compare min-content, auto, and max-content.</p>
+
+    <section class="panel">
+      <h2>Controls</h2>
+      <div class="controls">
+        <label>flex-direction
+          <select id="dir">
+            <option value="row">row (default)</option>
+            <option value="row-reverse">row-reverse</option>
+            <option value="column">column</option>
+            <option value="column-reverse">column-reverse</option>
+          </select>
+        </label>
+        <label>flex-wrap
+          <select id="wrap">
+            <option value="nowrap">nowrap (default)</option>
+            <option value="wrap">wrap</option>
+            <option value="wrap-reverse">wrap-reverse</option>
+          </select>
+        </label>
+        <label>justify-content (main axis)
+          <select id="justify">
+            <option value="flex-start">flex-start</option>
+            <option value="center">center</option>
+            <option value="flex-end">flex-end</option>
+            <option value="space-between">space-between</option>
+            <option value="space-around">space-around</option>
+            <option value="space-evenly">space-evenly</option>
+          </select>
+        </label>
+        <label>align-items (cross axis)
+          <select id="align">
+            <option value="stretch">stretch (default)</option>
+            <option value="flex-start">flex-start</option>
+            <option value="center">center</option>
+            <option value="flex-end">flex-end</option>
+            <option value="baseline">baseline</option>
+          </select>
+        </label>
+        <label>flex-basis mode
+          <select id="basis">
+            <option value="auto">auto (respect width/content)</option>
+            <option value="0">0 (ignore width; share purely by grow)</option>
+          </select>
+        </label>
+        <label>Middle item shrinking
+          <select id="shrink">
+            <option value="can">can shrink (flex-shrink: 1)</option>
+            <option value="cant">cannot shrink (flex-shrink: 0)</option>
+          </select>
+        </label>
+        <label>Container width
+          <div class="row">
+            <input id="w" type="range" min="240" max="960" value="640" />
+            <span class="width-readout mono" id="wout">640px</span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="stage-wrap">
+      <h2>Flex stage</h2>
+      <div id="stage" class="stage">
+        <div id="container" class="container basis-auto" style="flex-direction:row; flex-wrap:nowrap; justify-content:flex-start; align-items:stretch; width:640px;">
+          <div class="item">
+            <strong>Item A</strong>
+            <div class="mono">flex: 1 1 <span class="basis-label">auto</span></div>
+            <div class="mono">min-width: 120px</div>
+          </div>
+          <div class="item bad">
+            <strong>Item B</strong>
+            <div class="mono">flex: 1 <span class="shrink-label">1</span> <span class="basis-label">auto</span></div>
+            <div class="mono">min-width: 120px</div>
+            <div class="mono">shrink toggled</div>
+          </div>
+          <div class="item">
+            <strong>Item C</strong>
+            <div class="mono">flex: 1 1 <span class="basis-label">auto</span></div>
+            <div class="mono">min-width: 120px</div>
+          </div>
+        </div>
+      </div>
+      <p class="hint">
+        - <strong>Main axis:</strong> set by flex-direction. justify-content distributes free space along it. <br>
+        - <strong>Cross axis:</strong> perpendicular to main. align-items positions items across it. <br>
+        - <strong>Basis 0 vs auto:</strong> 0 ignores natural width; auto starts from content/width. <br>
+        - <strong>No wrap + no shrink:</strong> overflow and scrollbar appear when items can’t fit.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Intrinsic sizing: min-content vs auto vs max-content</h2>
+      <div class="intrinsic-wrap">
+        <div class="label">Constrained container (edit width below)</div>
+        <div class="row">
+          <input id="conW" type="range" min="200" max="640" value="320" />
+          <span class="mono" id="conWout">320px</span>
+        </div>
+        <div id="constrained" class="constrained" style="width:320px">
+          <div class="ibox minc small">
+            <strong>min-content</strong><br>
+            <span class="bigword">supercalifragilisticexpialidocious</span><br>
+            <small>This box shrinks to the longest unbreakable word (no internal wrapping of that word).</small>
+          </div>
+
+          <div style="height:10px"></div>
+
+          <div class="ibox auto small">
+            <strong>auto (normal wrapping)</strong><br>
+            hello world this is a sentence with spaces and will wrap normally inside the constrained container.<br>
+            <small>Words move to new lines when space is tight.</small>
+          </div>
+
+          <div style="height:10px"></div>
+
+          <div class="ibox maxc small">
+            <strong>max-content</strong><br>
+            hello world this is a sentence with spaces and it prefers a single line (so it becomes very wide).<br>
+            <small>Expands to one-line width; may overflow the dashed box.</small>
+          </div>
+
+          <div class="legend" aria-hidden="true">
+            <div class="key"><span class="sw"></span>blue = intrinsic sizing boxes</div>
+            <div class="key"><span class="sw2"></span>peach = flex items</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Try these quick experiments</h2>
+      <ul>
+        <li><strong>Basis switch:</strong> flip “flex-basis mode” between auto and 0, then drag container width. Feel how sharing changes.</li>
+        <li><strong>No-shrink pressure:</strong> set “Middle item shrinking” to “cannot shrink”, keep wrap = nowrap, and narrow the container → watch overflow appear.</li>
+        <li><strong>Wrap vs nowrap:</strong> set flex-wrap to wrap and shrink allowed → items move to a new line when needed.</li>
+        <li><strong>Main vs cross:</strong> change flex-direction to column and play with justify-content vs align-items to see which axis each controls.</li>
+        <li><strong>Intrinsic limits:</strong> increase the constrained width slider and observe min-content/auto/max-content behavior.</li>
+      </ul>
+    </section>
+  </div>
+
+<script>
+  const container = document.getElementById('container');
+  const basisSel = document.getElementById('basis');
+  const shrinkSel = document.getElementById('shrink');
+  const dirSel = document.getElementById('dir');
+  const wrapSel = document.getElementById('wrap');
+  const justifySel = document.getElementById('justify');
+  const alignSel = document.getElementById('align');
+  const wRange = document.getElementById('w');
+  const wOut = document.getElementById('wout');
+  const basisLabels = document.querySelectorAll('.basis-label');
+  const shrinkLabel = document.querySelector('.shrink-label');
+
+  function updateBasis(){
+    container.classList.toggle('basis-auto', basisSel.value === 'auto');
+    container.classList.toggle('basis-zero', basisSel.value === '0');
+    basisLabels.forEach(el => el.textContent = basisSel.value === 'auto' ? 'auto' : '0');
+  }
+  function updateShrink(){
+    container.classList.toggle('no-shrink', shrinkSel.value === 'cant');
+    shrinkLabel.textContent = shrinkSel.value === 'cant' ? '0' : '1';
+  }
+  function updateAxes(){
+    container.style.flexDirection = dirSel.value;
+    container.style.flexWrap = wrapSel.value;
+    container.style.justifyContent = justifySel.value;
+    container.style.alignItems = alignSel.value;
+  }
+  function updateWidth(){
+    const v = wRange.value + 'px';
+    container.style.width = v;
+    wOut.textContent = v;
+  }
+
+  basisSel.addEventListener('change', updateBasis);
+  shrinkSel.addEventListener('change', updateShrink);
+  dirSel.addEventListener('change', updateAxes);
+  wrapSel.addEventListener('change', updateAxes);
+  justifySel.addEventListener('change', updateAxes);
+  alignSel.addEventListener('change', updateAxes);
+  wRange.addEventListener('input', updateWidth);
+
+  // Intrinsic constrained width
+  const conRange = document.getElementById('conW');
+  const conOut = document.getElementById('conWout');
+  const constrained = document.getElementById('constrained');
+  conRange.addEventListener('input', () => {
+    const v = conRange.value + 'px';
+    constrained.style.width = v;
+    conOut.textContent = v;
+  });
+
+  // init
+  updateBasis(); updateShrink(); updateAxes(); updateWidth();
+</script>
+</body>
+</html>

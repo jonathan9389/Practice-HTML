@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>min-content / max-content Playground</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial;line-height:1.35;margin:24px;background:#f6f7fb;color:#111}
+  h1{font-size:18px;margin-bottom:8px}
+  .note{font-size:13px;color:#555;margin-bottom:18px}
+
+  /* playground frame */
+  .frame{display:grid;gap:18px;max-width:920px;margin:0 auto;padding:18px}
+
+  /* the constrained container that forces wrapping */
+  .constrained{width:320px;border:2px dashed #d0d7e6;padding:12px;background:#fff;border-radius:8px}
+  .label{font-size:13px;color:#2b477a;margin-bottom:8px;font-weight:600}
+
+  /* examples */
+  .box{border-radius:6px;padding:8px 10px;border:2px solid #c7d6f0;background:#eaf3ff;margin-bottom:10px;display:inline-block}
+  .small{font-size:13px}
+  .bigword{font-weight:700;color:#7a2b2b}
+
+  /* explicit widths */
+  .minc { width: min-content; }       /* shrink to longest unbreakable unit */
+  .auto  { width: auto; }             /* normal behavior: wrap if container forces */
+  .maxc { width: max-content; }       /* one-line width, don't wrap */
+
+  /* visual legend */
+  .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .key{display:flex;align-items:center;gap:8px;font-size:13px}
+  .swatch{width:18px;height:14px;border-radius:3px;background:#eaf3ff;border:2px solid #c7d6f0}
+
+  /* flex example */
+  .flex-frame{margin-top:18px;padding:12px;border-radius:8px;background:#fff;border:2px dashed #e0e7f0}
+  .flex-container{display:flex;gap:10px;overflow:auto;padding:6px;background:#fbfdff;border-radius:6px}
+  .flex-item{min-width:120px;padding:12px;border:2px solid #ffd9b3;background:#fff7eb;border-radius:6px;flex:1 1 auto;text-align:center}
+  .flex-no-shrink{flex:1 0 auto;background:#ffe7e7;border:2px solid #ffb3b3}
+  .hint{font-size:13px;color:#444;margin-top:8px}
+</style>
+</head>
+<body>
+  <div class="frame">
+    <h1>min-content / auto (wrap) / max-content — interactive playground</h1>
+    <p class="note">
+      Open this file in your browser. Edit the text inside the boxes or change the outer container width to see
+      how <code>min-content</code>, normal wrapping, and <code>max-content</code> behave.
+    </p>
+
+    <section>
+      <div class="label">Constrained container (width: 320px) — forces wrapping if allowed</div>
+      <div class="constrained">
+        <div class="box minc small">
+          <strong>min-content</strong><br>
+          <span class="bigword">supercalifragilisticexpialidocious</span><br>
+          <small>This box <em>shrinks</em> to fit the longest unbreakable word (no wrapping).</small>
+        </div>
+
+        <div style="height:10px"></div>
+
+        <div class="box auto small">
+          <strong>normal / auto (wrap)</strong><br>
+          hello world this is a sentence with spaces and will wrap normally inside the constrained container.<br>
+          <small>This box wraps words onto new lines when the container is narrow.</small>
+        </div>
+
+        <div style="height:10px"></div>
+
+        <div class="box maxc small">
+          <strong>max-content</strong><br>
+          hello world this is a sentence with spaces and will try to stay on a single line (it becomes very wide).<br>
+          <small>This box expands to the full one-line width (no wrapping).</small>
+        </div>
+
+        <div class="legend" aria-hidden="true">
+          <div class="key"><span class="swatch"></span>blue = example box</div>
+          <div class="key"><span style="background:#fff7eb;border:2px solid #ffd9b3;width:18px;height:14px;border-radius:3px"></span>flex items</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex-frame">
+      <div class="label">Flex example — shrink behavior & overflow</div>
+      <div class="flex-container">
+        <div class="flex-item">Item A (flex: 1 1 auto)<br>width: 250px</div>
+        <div class="flex-item flex-no-shrink">Item B (flex: 1 0 auto — <strong>no shrink</strong>)<br>width: 250px</div>
+        <div class="flex-item">Item C (flex: 1 1 auto)<br>width: 250px</div>
+      </div>
+
+      <p class="hint">
+        Try editing the outer window size / container width: when the three items together need more space than the container,
+        items that <strong>can shrink</strong> will reduce. Items with <code>flex-shrink: 0</code> refuse to shrink and will cause horizontal overflow (scrollbar).
+      </p>
+    </section>
+
+    <section>
+      <div class="label">Quick experiments you can try (edit this file):</div>
+      <ul>
+        <li>Replace the long single word in the <strong>min-content</strong> box with short words and watch it shrink more.</li>
+        <li>Change <code>width</code> of <code>.constrained</code> (in the &lt;style&gt; block) to see when the normal box wraps and when max-content forces overflow.</li>
+        <li>In the flex example change <code>.flex-no-shrink</code> to <code>flex:1 1 auto</code> and see the scrollbar disappear as items start to shrink.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

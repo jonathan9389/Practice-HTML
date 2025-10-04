@@ -1,0 +1,102 @@
+/* Main container: stacks rows vertically */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* space between rows */
+  padding: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+}
+
+/* Top row: logo, nav, social */
+.top-row {
+  display: flex;
+  justify-content: space-between; /* spread items */
+  align-items: center; /* vertical centering */
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 8px;
+}
+
+/* Nav links in the center */
+.nav-links {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+
+.nav-links a:hover {
+  color: teal;
+}
+
+/* Social icons on the right */
+.social-icons {
+  display: flex;
+  gap: 8px;
+}
+
+/* Bottom row: hero text + image */
+.bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Hero text styling */
+.hero-text {
+  flex: 1; /* take available space */
+}
+
+.hero-text h1 {
+  margin-bottom: 16px;
+}
+
+.hero-text p {
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.hero-buttons .primary {
+  background-color: teal;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.hero-buttons .secondary {
+  background-color: transparent;
+  border: 2px solid teal;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+/* Hero image styling */
+.hero-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Responsive tweak for small screens */
+@media (max-width: 768px) {
+  .bottom-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+}

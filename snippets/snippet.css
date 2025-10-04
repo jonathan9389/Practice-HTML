@@ -1,0 +1,37 @@
+.debug-container {
+  display: flex;
+  background-color: #f0f0f0;
+  padding: 20px;
+  border: 3px solid #333;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.debug-box {
+  width: 150px;
+  height: 100px;
+  background-color: lightblue;
+  border: 5px solid navy;
+}
+
+.debug-box.one {
+  margin-bottom: 40px;
+}
+
+.debug-box.two {
+  padding-top: 60px;
+  
+}
+
+.debug-box.three {
+  margin-top: -20px;
+}
+
+.debug-container > .debug-box {
+    background-color:rgb(0, 255, 213);
+    margin: 0px;
+    padding: 0px;
+}
+
+
+
